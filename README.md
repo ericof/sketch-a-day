@@ -355,6 +355,7 @@ You can follow this project also on:
 | [2026-11-28](sketches/daily/y2026_m11/d28) | Cores e planos 18 | [sketches/daily/y2026_m11/d28/__main__.py](sketches/daily/y2026_m11/d28/__main__.py) | ![2026-11-28](sketches/daily/y2026_m11/d28/2026-11-28.png) |
 | [2026-11-29](sketches/daily/y2026_m11/d29) | Cores e planos 19 | [sketches/daily/y2026_m11/d29/__main__.py](sketches/daily/y2026_m11/d29/__main__.py) | ![2026-11-29](sketches/daily/y2026_m11/d29/2026-11-29.png) |
 | [2026-11-30](sketches/daily/y2026_m11/d30) | Cores e planos 20 | [sketches/daily/y2026_m11/d30/__main__.py](sketches/daily/y2026_m11/d30/__main__.py) | ![2026-11-30](sketches/daily/y2026_m11/d30/2026-11-30.png) |
+| [2026-12-01](sketches/daily/y2026_m12/d01) | Ondas 01 | [sketches/daily/y2026_m12/d01/__main__.py](sketches/daily/y2026_m12/d01/__main__.py) | ![2026-12-01](sketches/daily/y2026_m12/d01/2026-12-01.png) |
 <!-- Next Item -->
 
 ### 2025
