@@ -422,6 +422,28 @@ PALETAS = {
         ],
         py5.RGB,
     ),
+    "verde-01": Paleta(
+        "verde-01",
+        [
+            "#7EFFB7",
+            "#94FFC3",
+            "#A9FFCF",
+            "#BFFFDB",
+            "#D4FFE7",
+        ],
+        py5.RGB,
+    ),
+    "verde-02": Paleta(
+        "verde-02",
+        [
+            "#13FF7A",
+            "#28FF86",
+            "#3EFF92",
+            "#53FF9E",
+            "#69FFAA",
+        ],
+        py5.RGB,
+    ),
     "Okazz-230905a": Paleta(
         "Okazz-230905a",
         [
