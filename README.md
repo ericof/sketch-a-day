@@ -365,6 +365,7 @@ You can follow this project also on:
 | [2026-12-08](sketches/daily/y2026_m12/d08) | Ondas 08 | [sketches/daily/y2026_m12/d08/__main__.py](sketches/daily/y2026_m12/d08/__main__.py) | ![2026-12-08](sketches/daily/y2026_m12/d08/2026-12-08.png) |
 | [2026-12-09](sketches/daily/y2026_m12/d09) | Ondas 09 | [sketches/daily/y2026_m12/d09/__main__.py](sketches/daily/y2026_m12/d09/__main__.py) | ![2026-12-09](sketches/daily/y2026_m12/d09/2026-12-09.png) |
 | [2026-12-10](sketches/daily/y2026_m12/d10) | Ondas 10 | [sketches/daily/y2026_m12/d10/__main__.py](sketches/daily/y2026_m12/d10/__main__.py) | ![2026-12-10](sketches/daily/y2026_m12/d10/2026-12-10.png) |
+| [2026-12-11](sketches/daily/y2026_m12/d11) | Ondas 11 | [sketches/daily/y2026_m12/d11/__main__.py](sketches/daily/y2026_m12/d11/__main__.py) | ![2026-12-11](sketches/daily/y2026_m12/d11/2026-12-11.png) |
 <!-- Next Item -->
 
 ### 2025
