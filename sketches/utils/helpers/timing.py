@@ -11,8 +11,9 @@ def report_time(title: str) -> Generator[None]:
     """
     start = datetime.now()
     msg = f"{title} started at {start}"
-    print(msg, end=", ")
+    print(msg, end=", ", flush=True)
     yield
     finish = datetime.now()
-    msg = f"ended at {finish} (took {(finish - start).seconds} seconds)"
-    print(msg)
+    took = (finish - start).total_seconds() * 1000
+    msg = f"ended at {finish} (took {took:.0f} ms)"
+    print(msg, flush=True)
