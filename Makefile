@@ -95,3 +95,14 @@ run-today: ## Run today's sketch
 publish-today: ## Publish today's sketch
 	@echo "$(GREEN)==> Publish today's sketch $(RESET)"
 	@uv run sketches all today
+
+# Tomorrow
+.PHONY: create-tomorrow
+create-tomorrow: ## Create a new sketch for tomorrow
+	@echo "$(GREEN)==> Create a new sketch for tomorrow $(RESET)"
+	@uv run sketches create tomorrow
+
+.PHONY: run-tomorrow
+run-tomorrow: ## Run tomorrow's sketch
+	@echo "$(GREEN)==> Run tomorrow's sketch $(RESET)"
+	@uv run py5-live-coding "$$(uv run sketches path tomorrow)"
