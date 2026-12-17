@@ -371,6 +371,7 @@ You can follow this project also on:
 | [2026-12-14](sketches/daily/y2026_m12/d14) | Vitral 02 | [sketches/daily/y2026_m12/d14/__main__.py](sketches/daily/y2026_m12/d14/__main__.py) | ![2026-12-14](sketches/daily/y2026_m12/d14/2026-12-14.png) |
 | [2026-12-15](sketches/daily/y2026_m12/d15) | Vitral 03 | [sketches/daily/y2026_m12/d15/__main__.py](sketches/daily/y2026_m12/d15/__main__.py) | ![2026-12-15](sketches/daily/y2026_m12/d15/2026-12-15.png) |
 | [2026-12-16](sketches/daily/y2026_m12/d16) | Vitral 04 | [sketches/daily/y2026_m12/d16/__main__.py](sketches/daily/y2026_m12/d16/__main__.py) | ![2026-12-16](sketches/daily/y2026_m12/d16/2026-12-16.png) |
+| [2026-12-17](sketches/daily/y2026_m12/d17) | Vitral 05 | [sketches/daily/y2026_m12/d17/__main__.py](sketches/daily/y2026_m12/d17/__main__.py) | ![2026-12-17](sketches/daily/y2026_m12/d17/2026-12-17.png) |
 <!-- Next Item -->
 
 ### 2025
