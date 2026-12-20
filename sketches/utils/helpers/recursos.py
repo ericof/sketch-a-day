@@ -41,6 +41,14 @@ def carrega_imagem_cache(filename: str) -> py5.Py5Image | None:
     return py5.load_image(path)
 
 
+def carrega_imagem_recursos(filename: str) -> py5.Py5Image | None:
+    """Carrega imagem dos recursos e retorna caminho do arquivo."""
+    path = RESOURCES_FOLDER / filename
+    if not path.exists():
+        return None
+    return py5.load_image(path)
+
+
 def salva_imagem_cache(pg: py5.Py5Graphics, filename: str) -> Path:
     """Salva imagem em cache e retorna caminho do arquivo."""
     if not CACHE_FOLDER.exists():
