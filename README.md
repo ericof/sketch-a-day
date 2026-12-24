@@ -378,6 +378,7 @@ You can follow this project also on:
 | [2026-12-21](sketches/daily/y2026_m12/d21) | Concentric 02 | [sketches/daily/y2026_m12/d21/__main__.py](sketches/daily/y2026_m12/d21/__main__.py) | ![2026-12-21](sketches/daily/y2026_m12/d21/2026-12-21.png) |
 | [2026-12-22](sketches/daily/y2026_m12/d22) | Concentric 03 | [sketches/daily/y2026_m12/d22/__main__.py](sketches/daily/y2026_m12/d22/__main__.py) | ![2026-12-22](sketches/daily/y2026_m12/d22/2026-12-22.png) |
 | [2026-12-23](sketches/daily/y2026_m12/d23) | Concentric 04 | [sketches/daily/y2026_m12/d23/__main__.py](sketches/daily/y2026_m12/d23/__main__.py) | ![2026-12-23](sketches/daily/y2026_m12/d23/2026-12-23.png) |
+| [2026-12-24](sketches/daily/y2026_m12/d24) | Concentric 05 | [sketches/daily/y2026_m12/d24/__main__.py](sketches/daily/y2026_m12/d24/__main__.py) | ![2026-12-24](sketches/daily/y2026_m12/d24/2026-12-24.png) |
 <!-- Next Item -->
 
 ### 2025
