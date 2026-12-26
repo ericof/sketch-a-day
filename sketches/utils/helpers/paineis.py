@@ -37,6 +37,7 @@ Uso num sketch P3D::
 from collections.abc import Callable
 from collections.abc import Sequence
 from dataclasses import dataclass
+from PIL import Image
 from sketches.utils.data import SketchInfo
 from sketches.utils.helpers.sketches import DIMENSOES
 
@@ -312,8 +313,18 @@ def desenha_painel(
 def salva_desenho(sketch: SketchInfo):
     """Salva só o painel do desenho, sem o painel de teclas.
 
+    O arquivo tem sempre ``DIMENSOES.external`` pixels. ``get_pixels`` lê
+    pixels físicos: numa tela Retina, com densidade 2, o recorte tem o
+    dobro do lado e é reduzido pela média antes de salvar.
+
     :param sketch: informações do sketch; definem caminho e formato.
     """
     largura, altura = DIMENSOES.external
-    imagem = py5.get_pixels(LARGURA_PAINEL, 0, largura, altura)
+    densidade = py5.pixel_width // py5.width
+    recorte = py5.get_pixels(
+        LARGURA_PAINEL * densidade, 0, largura * densidade, altura * densidade
+    )
+    recorte.load_np_pixels()
+    # np_pixels é ARGB; o PNG leva só RGB.
+    imagem = Image.fromarray(recorte.np_pixels[:, :, 1:]).reduce(densidade)
     imagem.save(sketch.path / f"{sketch.day}.{sketch.format}")
