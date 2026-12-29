@@ -36,8 +36,8 @@ class AzulejoQuadradoRaios(base.Padrao):
                     centro_y,
                     largura,
                     largura,
-                    py5.radians(180),
-                    py5.radians(270),
+                    float(py5.radians(180)),
+                    float(py5.radians(270)),
                 )
 
 
@@ -47,8 +47,8 @@ class AzulejoTresTracosBase(base.Padrao):
     traco_mult: int = 5
     espaco_mult: int = 3
     grupos: tuple[tuple[float, str], ...] = ((2, "traco"),)
-    ang_inicio: float = py5.radians(180)
-    ang_fim: float = py5.radians(270)
+    ang_inicio: float = float(py5.radians(180))
+    ang_fim: float = float(py5.radians(270))
 
     def desenha_raios(
         self,
@@ -56,7 +56,7 @@ class AzulejoTresTracosBase(base.Padrao):
         centro: tuple[float, float],
         largura_max: float,
         altura_max: float,
-        cor: py5.Py5Color,
+        cor: int,
     ) -> None:
         traco = self.traco * self.traco_mult
         espaco = self.traco * self.espaco_mult
@@ -99,8 +99,8 @@ class AzulejoTresTracos2(AzulejoTresTracosBase):
 
 @registra_padrao()
 class AzulejoTresTracos3(AzulejoTresTracosBase):
-    ang_inicio: float = py5.radians(185)
-    ang_fim: float = py5.radians(270)
+    ang_inicio: float = float(py5.radians(185))
+    ang_fim: float = float(py5.radians(270))
 
     def desenha_retas(
         self, pg: py5.Py5Graphics, traco: float, espaco: float

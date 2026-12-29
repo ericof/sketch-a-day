@@ -50,6 +50,7 @@ build = [
 ]
 dev = [
     "pre-commit",
+    "pyright",
     "pytest",
     "ruff",
 ]
@@ -121,6 +122,18 @@ order-by-type = false
 
 [tool.ruff.format]
 preview = true
+
+[tool.pyright]
+include = [
+    "sketches/info.py",
+    "sketches/arte",
+    "sketches/estudio",
+    "sketches/gestao",
+    "sketches/_template",
+    "tests",
+]
+venvPath = "."
+venv = ".venv"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

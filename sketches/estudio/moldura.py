@@ -84,7 +84,6 @@ def draw_text_box(
 ):
     """Draw a text box with the given text and style."""
     style = STYLES.get(style_name, STYLES["default"])
-    font = font or style.font
     font_size = font_size or style.font_size
     color = py5.color(style.color)
     bg_color = py5.color(style.background_color) if style.background_color else None
@@ -92,8 +91,7 @@ def draw_text_box(
     text_lines = text.split("\n")
     with py5.push_style():
         py5.rect_mode(py5.CENTER)
-        font = py5.create_font(font, font_size, True)
-        py5.text_font(font)
+        py5.text_font(py5.create_font(font or style.font, font_size, True))
         py5.text_size(font_size)
 
         width = max(py5.text_width(text) * 1.3 for text in text_lines)

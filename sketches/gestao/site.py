@@ -1,6 +1,6 @@
-from plone_client import PloneClient
 from plone_client import blocks
 from plone_client import file_data
+from plone_client import PloneClient
 from prettyconf import config
 from sketches.gestao.repositorio import Sketch
 

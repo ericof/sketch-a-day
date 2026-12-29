@@ -79,11 +79,11 @@ def gera_forma(lados: int = 3) -> py5.Py5Shape:
 
 def gera_hexagono() -> py5.Py5Shape:
     forma = gera_forma(6)
-    forma.rotate(py5.radians(30))
+    forma.rotate(float(py5.radians(30)))
     return forma
 
 
 def gera_octagono() -> py5.Py5Shape:
     forma = gera_forma(8)
-    forma.rotate(py5.radians(45))
+    forma.rotate(float(py5.radians(45)))
     return forma

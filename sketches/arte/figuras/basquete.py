@@ -247,7 +247,7 @@ def _desenha_patch_textura(
     py5.hint(py5.ENABLE_DEPTH_SORT)
     for i in range(patch.linhas):
         py5.begin_shape(py5.QUAD_STRIP)
-        py5.texture(textura)
+        py5.texture(textura)  # pyright: ignore[reportArgumentType]
         py5.tint(255, 255)
         for j in range(patch.colunas + 1):
             for di in (0, 1):

@@ -100,13 +100,16 @@ DIMENSOES = SketchSize(
 )
 
 
-def info_for_sketch(__file: str, __doc: str) -> SketchInfo:
+def info_for_sketch(__file: str, __doc: str | None) -> SketchInfo:
     """Extrai informações de um sketch a partir do seu __file__ e __doc__.
 
     :param __file: Caminho do arquivo do sketch (__file__).
     :param __doc: Docstring do módulo do sketch (__doc__).
     :returns: Informações do sketch.
+    :raises ValueError: se o sketch não tiver docstring.
     """
+    if __doc is None:
+        raise ValueError(f"Sketch sem docstring: {__file}")
     doc_parts = __doc.split("\n")
     title, description, alt, other_credits, format_, tags = doc_parts[:6]
     other_credits = other_credits.replace("|", "\n")
@@ -132,6 +135,4 @@ def info_do_arquivo(arquivo: Path) -> SketchInfo:
     :raises ValueError: se o arquivo não tiver docstring.
     """
     doc = ast.get_docstring(ast.parse(arquivo.read_text()), clean=False)
-    if doc is None:
-        raise ValueError(f"Sketch sem docstring: {arquivo}")
     return info_for_sketch(str(arquivo), doc)

@@ -20,10 +20,11 @@ def _importados(codigo: str) -> set[str]:
     nomes = set()
     for no in ast.walk(ast.parse(codigo)):
         if isinstance(no, ast.ImportFrom) and no.level == 0:
-            if no.module == "sketches":
+            modulo = no.module or ""
+            if modulo == "sketches":
                 nomes |= {a.name for a in no.names if a.name.islower()}
-            elif (no.module or "").startswith("sketches."):
-                nomes.add(no.module.split(".")[1])
+            elif modulo.startswith("sketches."):
+                nomes.add(modulo.split(".")[1])
         elif isinstance(no, ast.Import):
             nomes |= {a.name.split(".")[1] for a in no.names if "sketches." in a.name}
     return nomes

@@ -86,7 +86,7 @@ class Particulas:
         self.vy = py5.remap(ny, 0, 1, -1, 1) * 2.5
 
     def draw(self) -> Circulo:
-        dist_ = py5.sqrt(self.px * self.px + self.py * self.py)
+        dist_ = (self.px * self.px + self.py * self.py) ** 0.5
         alpha = py5.remap(dist_, self.inner_radius, self.outer_radius, 100, 0)
         alpha = py5.constrain(alpha, 0, 255)
         cor = py5.color(*extrai_rgb(self.cor_base), int(alpha))

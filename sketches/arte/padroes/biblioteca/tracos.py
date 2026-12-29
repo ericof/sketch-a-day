@@ -9,7 +9,7 @@ class PadraoTraco(base.Padrao):
 
     @property
     def retas(self) -> tuple[tuple[float, float, float, float], ...]:
-        pass
+        return ()
 
     def padrao(self, pg: py5.Py5Graphics, cores: base.CoresPadrao) -> None:
         """Implementa padrão."""

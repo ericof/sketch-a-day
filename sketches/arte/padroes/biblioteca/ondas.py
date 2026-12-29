@@ -1,5 +1,6 @@
 from .. import base
 from ._biblioteca import registra_padrao
+from itertools import pairwise
 
 import py5
 
@@ -16,12 +17,8 @@ class PadraoOndas(base.Padrao):
         pg.no_fill()
         pg.stroke_weight(self.traco)
         for linha in self.pontos:
-            x0, y0 = None, None
-            for x, y in linha:
-                if x0 is None:
-                    x0, y0 = x, y
-                pg.line(x0, y0, x, y)
-                x0, y0 = x, y
+            for (x0, y0), (x1, y1) in pairwise(linha):
+                pg.line(x0, y0, x1, y1)
 
 
 class OndasParalelas(PadraoOndas):

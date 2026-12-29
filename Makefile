@@ -57,6 +57,11 @@ format: ## Check and fix code base according to Plone standards
 	@uv run ruff check --select I --fix --config $(ROOT_FOLDER)/pyproject.toml
 	@uv run ruff format --config $(ROOT_FOLDER)/pyproject.toml
 
+.PHONY: typecheck
+typecheck: ## Check the types of the shared code
+	@echo "$(GREEN)==> Check types$(RESET)"
+	@uv run pyright
+
 .PHONY: test
 test: ## Run the test suite
 	@echo "$(GREEN)==> Run tests$(RESET)"
