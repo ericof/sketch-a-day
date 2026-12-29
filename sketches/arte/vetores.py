@@ -1,3 +1,5 @@
+"""Operações com vetores 2D."""
+
 import numpy as np
 
 

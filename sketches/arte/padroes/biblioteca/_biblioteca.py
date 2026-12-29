@@ -1,4 +1,4 @@
-from .. import tipos as t
+from .. import base as t
 from collections import defaultdict
 
 

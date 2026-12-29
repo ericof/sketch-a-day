@@ -1,3 +1,5 @@
+"""Estêncil: máscara RGBA convertida em forma vazada."""
+
 import cv2
 import math
 import numpy as np

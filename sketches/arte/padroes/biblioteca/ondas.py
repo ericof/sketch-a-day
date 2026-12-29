@@ -1,17 +1,17 @@
-from .. import tipos
+from .. import base
 from ._biblioteca import registra_padrao
 
 import py5
 
 
-class PadraoOndas(tipos.Padrao):
+class PadraoOndas(base.Padrao):
     categoria = "ondas"
 
     @property
     def pontos(self) -> tuple[tuple[tuple[float, float], ...], ...]:
         return ()
 
-    def padrao(self, pg: py5.Py5Graphics, cores: tipos.CoresPadrao) -> None:
+    def padrao(self, pg: py5.Py5Graphics, cores: base.CoresPadrao) -> None:
         """Implementa padrão."""
         pg.no_fill()
         pg.stroke_weight(self.traco)

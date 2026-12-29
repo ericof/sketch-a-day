@@ -1,17 +1,17 @@
-from .. import tipos
+from .. import base
 from ._biblioteca import registra_padrao
 
 import py5
 
 
-class PadraoTraco(tipos.Padrao):
+class PadraoTraco(base.Padrao):
     categoria = "tracos"
 
     @property
     def retas(self) -> tuple[tuple[float, float, float, float], ...]:
         pass
 
-    def padrao(self, pg: py5.Py5Graphics, cores: tipos.CoresPadrao) -> None:
+    def padrao(self, pg: py5.Py5Graphics, cores: base.CoresPadrao) -> None:
         """Implementa padrão."""
         pg.no_fill()
         pg.stroke_weight(self.traco)
@@ -88,7 +88,7 @@ class TracosReto(PadraoTraco):
 
 @registra_padrao()
 class TracoCirculoCentralP(PadraoTraco):
-    def padrao(self, pg: py5.Py5Graphics, cores: tipos.CoresPadrao) -> None:
+    def padrao(self, pg: py5.Py5Graphics, cores: base.CoresPadrao) -> None:
         """Implementa padrão."""
         pg.no_fill()
         pg.stroke_weight(self.traco)
@@ -97,7 +97,7 @@ class TracoCirculoCentralP(PadraoTraco):
 
 @registra_padrao()
 class TracoCirculoCentral(PadraoTraco):
-    def padrao(self, pg: py5.Py5Graphics, cores: tipos.CoresPadrao) -> None:
+    def padrao(self, pg: py5.Py5Graphics, cores: base.CoresPadrao) -> None:
         """Implementa padrão."""
         pg.no_fill()
         pg.stroke_weight(self.traco)
@@ -106,7 +106,7 @@ class TracoCirculoCentral(PadraoTraco):
 
 @registra_padrao()
 class TracoCirculoCentralG(PadraoTraco):
-    def padrao(self, pg: py5.Py5Graphics, cores: tipos.CoresPadrao) -> None:
+    def padrao(self, pg: py5.Py5Graphics, cores: base.CoresPadrao) -> None:
         """Implementa padrão."""
         pg.no_fill()
         pg.stroke_weight(self.traco)

@@ -1,14 +1,14 @@
-from .. import tipos
+from .. import base
 from ._biblioteca import registra_padrao
 
 import py5
 
 
 @registra_padrao()
-class QuadradoCentro(tipos.Padrao):
+class QuadradoCentro(base.Padrao):
     categoria = "quadrados"
 
-    def padrao(self, pg: py5.Py5Graphics, cores: tipos.CoresPadrao) -> None:
+    def padrao(self, pg: py5.Py5Graphics, cores: base.CoresPadrao) -> None:
         """Implementa padrão."""
         pg.stroke_weight(self.traco)
         pg.rect_mode(py5.CENTER)
@@ -17,10 +17,10 @@ class QuadradoCentro(tipos.Padrao):
 
 
 @registra_padrao()
-class QuadradoCanto(tipos.Padrao):
+class QuadradoCanto(base.Padrao):
     categoria = "quadrados"
 
-    def padrao(self, pg: py5.Py5Graphics, cores: tipos.CoresPadrao) -> None:
+    def padrao(self, pg: py5.Py5Graphics, cores: base.CoresPadrao) -> None:
         """Implementa padrão."""
         pg.stroke_weight(self.traco)
         pg.rect_mode(py5.CORNER)
@@ -29,10 +29,10 @@ class QuadradoCanto(tipos.Padrao):
 
 
 @registra_padrao()
-class QuadradoCantos(tipos.Padrao):
+class QuadradoCantos(base.Padrao):
     categoria = "quadrados"
 
-    def padrao(self, pg: py5.Py5Graphics, cores: tipos.CoresPadrao) -> None:
+    def padrao(self, pg: py5.Py5Graphics, cores: base.CoresPadrao) -> None:
         """Implementa padrão."""
         pg.stroke_weight(self.traco)
         pg.rect_mode(py5.CORNER)
@@ -42,10 +42,10 @@ class QuadradoCantos(tipos.Padrao):
 
 
 @registra_padrao()
-class QuadradoMetade(tipos.Padrao):
+class QuadradoMetade(base.Padrao):
     categoria = "quadrados"
 
-    def padrao(self, pg: py5.Py5Graphics, cores: tipos.CoresPadrao) -> None:
+    def padrao(self, pg: py5.Py5Graphics, cores: base.CoresPadrao) -> None:
         """Implementa padrão."""
         pg.stroke_weight(self.traco)
         pg.rect_mode(py5.CORNER)
@@ -54,10 +54,10 @@ class QuadradoMetade(tipos.Padrao):
 
 
 @registra_padrao()
-class QuadradoTotal(tipos.Padrao):
+class QuadradoTotal(base.Padrao):
     categoria = "quadrados"
 
-    def padrao(self, pg: py5.Py5Graphics, cores: tipos.CoresPadrao) -> None:
+    def padrao(self, pg: py5.Py5Graphics, cores: base.CoresPadrao) -> None:
         """Implementa padrão."""
         largura = self.largura // 2
         pg.rect_mode(py5.CORNER)
@@ -67,19 +67,19 @@ class QuadradoTotal(tipos.Padrao):
 
 
 @registra_padrao()
-class QuadradoVazio(tipos.Padrao):
+class QuadradoVazio(base.Padrao):
     categoria = "quadrados"
 
-    def padrao(self, pg: py5.Py5Graphics, cores: tipos.CoresPadrao) -> None:
+    def padrao(self, pg: py5.Py5Graphics, cores: base.CoresPadrao) -> None:
         """Implementa padrão."""
         pass
 
 
 @registra_padrao()
-class QuadradoRaios(tipos.Padrao):
+class QuadradoRaios(base.Padrao):
     categoria = "quadrados"
 
-    def padrao(self, pg: py5.Py5Graphics, cores: tipos.CoresPadrao) -> None:
+    def padrao(self, pg: py5.Py5Graphics, cores: base.CoresPadrao) -> None:
         """Implementa padrão."""
         pg.stroke_weight(self.traco)
         pg.rect_mode(py5.CENTER)
@@ -95,10 +95,10 @@ class QuadradoRaios(tipos.Padrao):
 
 
 @registra_padrao()
-class Quadrado3Raios(tipos.Padrao):
+class Quadrado3Raios(base.Padrao):
     categoria = "quadrados"
 
-    def padrao(self, pg: py5.Py5Graphics, cores: tipos.CoresPadrao) -> None:
+    def padrao(self, pg: py5.Py5Graphics, cores: base.CoresPadrao) -> None:
         """Implementa padrão."""
         pg.stroke_weight(self.traco)
         pg.rect_mode(py5.CENTER)

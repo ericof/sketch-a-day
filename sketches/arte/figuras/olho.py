@@ -1,6 +1,8 @@
+"""Olho formado por anéis de círculos."""
+
 from dataclasses import dataclass
-from sketches.utils.draw.cores import extrai_rgb
-from sketches.utils.draw.cores import lerp_color_rgba
+from sketches.arte.cores import extrai_rgb
+from sketches.arte.cores import lerp_color_rgba
 from typing import cast
 from typing import TypedDict
 

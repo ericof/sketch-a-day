@@ -1,21 +1,15 @@
-from .. import tipos
+from .. import base
 from ._biblioteca import registra_padrao
-from .utils import gera_forma
+from sketches.arte.formas.poligonos import gera_hexagono
 
 import py5
 
 
-def gera_hexagono() -> py5.Py5Shape:
-    forma = gera_forma(6)
-    forma.rotate(py5.radians(30))
-    return forma
-
-
 @registra_padrao()
-class HexagonoRaios(tipos.Padrao):
+class HexagonoRaios(base.Padrao):
     categoria = "hexagonos"
 
-    def padrao(self, pg: py5.Py5Graphics, cores: tipos.CoresPadrao) -> None:
+    def padrao(self, pg: py5.Py5Graphics, cores: base.CoresPadrao) -> None:
         """Implementa padrão."""
         hexagono = gera_hexagono()
         hexagono.set_stroke_weight(self.traco)
@@ -31,11 +25,11 @@ class HexagonoRaios(tipos.Padrao):
             largura *= passo
 
 
-class HexagonoConcentricos(tipos.Padrao):
+class HexagonoConcentricos(base.Padrao):
     categoria = "hexagonos"
     min_max: tuple[int, int] = (0, 1)
 
-    def padrao(self, pg: py5.Py5Graphics, cores: tipos.CoresPadrao) -> None:
+    def padrao(self, pg: py5.Py5Graphics, cores: base.CoresPadrao) -> None:
         """Implementa padrão."""
         hexagono = gera_hexagono()
         hexagono.set_stroke_weight(self.traco)

@@ -1,3 +1,5 @@
+"""Conversão e interpolação de cores."""
+
 from functools import cache
 
 import numpy as np

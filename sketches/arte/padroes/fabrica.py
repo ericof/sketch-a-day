@@ -1,4 +1,6 @@
-from . import tipos
+"""Criação de células e grades de padrões."""
+
+from . import base
 from collections.abc import Iterable
 from collections.abc import Iterator
 from itertools import cycle
@@ -11,8 +13,8 @@ def cria_celulas(
     colunas: int,
     linhas: int,
     espacamentos: tuple[float, float],
-    borda: tipos.Borda | None = None,
-) -> list[tipos.Celula]:
+    borda: base.Borda | None = None,
+) -> list[base.Celula]:
     esp_x, esp_y = espacamentos
     celula_largura = (largura - (esp_x * (colunas - 1))) / colunas
     celula_altura = (altura - (esp_y * (linhas - 1))) / linhas
@@ -21,7 +23,7 @@ def cria_celulas(
         for idx in range(colunas):
             celula_x = (esp_x + celula_largura) * idx
             celula_y = (esp_y + celula_altura) * idy
-            celula = tipos.Celula(
+            celula = base.Celula(
                 celula_x, celula_y, celula_largura, celula_altura, idx, idy, borda
             )
             celulas.append(celula)
@@ -29,8 +31,8 @@ def cria_celulas(
 
 
 class GradeLinearPadroes:
-    celulas: list[tipos.Celula]
-    colecao: dict[str, tipos.Padrao]
+    celulas: list[base.Celula]
+    colecao: dict[str, base.Padrao]
 
     def __init__(
         self,
@@ -39,9 +41,9 @@ class GradeLinearPadroes:
         colunas: int,
         linhas: int,
         espacamentos: tuple[float, float],
-        colecao: Iterable[tipos.Padrao],
+        colecao: Iterable[base.Padrao],
         padroes: Iterable[str] = (),
-        borda: tipos.Borda | None = None,
+        borda: base.Borda | None = None,
     ):
         self.celulas = cria_celulas(
             largura, altura, colunas, linhas, espacamentos, borda
@@ -50,7 +52,7 @@ class GradeLinearPadroes:
         self._padroes = padroes
 
     @property
-    def padroes(self) -> Iterator[tipos.Padrao]:
+    def padroes(self) -> Iterator[base.Padrao]:
         padroes = self._padroes
         if not padroes:
             tamanho = len(self.celulas)

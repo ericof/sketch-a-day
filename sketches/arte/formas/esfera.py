@@ -1,3 +1,5 @@
+"""Pontos distribuídos sobre uma esfera."""
+
 import numpy as np
 
 

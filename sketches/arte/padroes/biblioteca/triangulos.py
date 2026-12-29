@@ -1,14 +1,14 @@
-from .. import tipos
+from .. import base
 from ._biblioteca import registra_padrao
 
 import py5
 
 
 @registra_padrao()
-class TrianguloCanto(tipos.Padrao):
+class TrianguloCanto(base.Padrao):
     categoria = "triangulos"
 
-    def padrao(self, pg: py5.Py5Graphics, cores: tipos.CoresPadrao) -> None:
+    def padrao(self, pg: py5.Py5Graphics, cores: base.CoresPadrao) -> None:
         """Implementa padrão."""
         pg.stroke_weight(self.traco)
         meio_x, meio_y = self.centro
@@ -16,10 +16,10 @@ class TrianguloCanto(tipos.Padrao):
 
 
 @registra_padrao()
-class TrianguloCantoDividido(tipos.Padrao):
+class TrianguloCantoDividido(base.Padrao):
     categoria = "triangulos"
 
-    def padrao(self, pg: py5.Py5Graphics, cores: tipos.CoresPadrao) -> None:
+    def padrao(self, pg: py5.Py5Graphics, cores: base.CoresPadrao) -> None:
         """Implementa padrão."""
         pg.stroke(self.traco)
         meio_x, meio_y = self.centro
@@ -30,10 +30,10 @@ class TrianguloCantoDividido(tipos.Padrao):
 
 
 @registra_padrao()
-class TrianguloMeio(tipos.Padrao):
+class TrianguloMeio(base.Padrao):
     categoria = "triangulos"
 
-    def padrao(self, pg: py5.Py5Graphics, cores: tipos.CoresPadrao) -> None:
+    def padrao(self, pg: py5.Py5Graphics, cores: base.CoresPadrao) -> None:
         """Implementa padrão."""
         pg.stroke_weight(self.traco)
         meio_x, meio_y = self.centro
@@ -41,10 +41,10 @@ class TrianguloMeio(tipos.Padrao):
 
 
 @registra_padrao()
-class TrianguloMetades(tipos.Padrao):
+class TrianguloMetades(base.Padrao):
     categoria = "triangulos"
 
-    def padrao(self, pg: py5.Py5Graphics, cores: tipos.CoresPadrao) -> None:
+    def padrao(self, pg: py5.Py5Graphics, cores: base.CoresPadrao) -> None:
         """Implementa padrão."""
         pg.stroke_weight(self.traco)
         meio_x, meio_y = self.centro

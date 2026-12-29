@@ -1,3 +1,5 @@
+"""Cacos de mosaico gerados por um diagrama de Voronoi."""
+
 from opensimplex import OpenSimplex
 from scipy.spatial import Voronoi
 

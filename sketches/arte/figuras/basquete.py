@@ -2,7 +2,7 @@
 
 Uso típico::
 
-    from sketches.utils.draw.basquete import calcula_bola_basquete, desenha_bola_basquete
+    from sketches.arte.figuras.basquete import calcula_bola_basquete, desenha_bola_basquete
 
     # No setup() — cálculo pesado, feito uma vez:
     dados_bola = calcula_bola_basquete(raio=200, resolucao=40)

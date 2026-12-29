@@ -1,14 +1,14 @@
-from .. import tipos
+from .. import base
 from ._biblioteca import registra_padrao
 
 import py5
 
 
 @registra_padrao()
-class CirculoCanto(tipos.Padrao):
+class CirculoCanto(base.Padrao):
     categoria = "circulos"
 
-    def padrao(self, pg: py5.Py5Graphics, cores: tipos.CoresPadrao) -> None:
+    def padrao(self, pg: py5.Py5Graphics, cores: base.CoresPadrao) -> None:
         """Implementa padrão."""
         pg.stroke_weight(self.traco)
         pg.ellipse_mode(py5.CENTER)
@@ -16,10 +16,10 @@ class CirculoCanto(tipos.Padrao):
 
 
 @registra_padrao()
-class CirculoCentroP(tipos.Padrao):
+class CirculoCentroP(base.Padrao):
     categoria = "circulos"
 
-    def padrao(self, pg: py5.Py5Graphics, cores: tipos.CoresPadrao) -> None:
+    def padrao(self, pg: py5.Py5Graphics, cores: base.CoresPadrao) -> None:
         """Implementa padrão."""
         pg.stroke_weight(self.traco)
         pg.ellipse_mode(py5.CENTER)
@@ -27,10 +27,10 @@ class CirculoCentroP(tipos.Padrao):
 
 
 @registra_padrao()
-class CirculoCentroM(tipos.Padrao):
+class CirculoCentroM(base.Padrao):
     categoria = "circulos"
 
-    def padrao(self, pg: py5.Py5Graphics, cores: tipos.CoresPadrao) -> None:
+    def padrao(self, pg: py5.Py5Graphics, cores: base.CoresPadrao) -> None:
         """Implementa padrão."""
         pg.stroke_weight(self.traco)
         pg.ellipse_mode(py5.CENTER)
@@ -38,10 +38,10 @@ class CirculoCentroM(tipos.Padrao):
 
 
 @registra_padrao()
-class CirculoConncentrico(tipos.Padrao):
+class CirculoConncentrico(base.Padrao):
     categoria = "circulos"
 
-    def padrao(self, pg: py5.Py5Graphics, cores: tipos.CoresPadrao) -> None:
+    def padrao(self, pg: py5.Py5Graphics, cores: base.CoresPadrao) -> None:
         """Implementa padrão."""
         pg.stroke_weight(self.traco)
         pg.ellipse_mode(py5.CENTER)
@@ -56,10 +56,10 @@ class CirculoConncentrico(tipos.Padrao):
 
 
 @registra_padrao()
-class RaiosCanto(tipos.Padrao):
+class RaiosCanto(base.Padrao):
     categoria = "circulos"
 
-    def padrao(self, pg: py5.Py5Graphics, cores: tipos.CoresPadrao) -> None:
+    def padrao(self, pg: py5.Py5Graphics, cores: base.CoresPadrao) -> None:
         """Implementa padrão."""
         pg.stroke_weight(self.traco)
         pg.ellipse_mode(py5.CENTER)
@@ -71,10 +71,10 @@ class RaiosCanto(tipos.Padrao):
 
 
 @registra_padrao()
-class CirculosRaios(tipos.Padrao):
+class CirculosRaios(base.Padrao):
     categoria = "circulos"
 
-    def padrao(self, pg: py5.Py5Graphics, cores: tipos.CoresPadrao) -> None:
+    def padrao(self, pg: py5.Py5Graphics, cores: base.CoresPadrao) -> None:
         """Implementa padrão."""
         pg.stroke_weight(self.traco)
         pg.ellipse_mode(py5.CENTER)
@@ -90,10 +90,10 @@ class CirculosRaios(tipos.Padrao):
 
 
 @registra_padrao()
-class Circulo3Raios(tipos.Padrao):
+class Circulo3Raios(base.Padrao):
     categoria = "circulos"
 
-    def padrao(self, pg: py5.Py5Graphics, cores: tipos.CoresPadrao) -> None:
+    def padrao(self, pg: py5.Py5Graphics, cores: base.CoresPadrao) -> None:
         """Implementa padrão."""
         pg.stroke_weight(self.traco)
         pg.rect_mode(py5.CENTER)
@@ -108,11 +108,11 @@ class Circulo3Raios(tipos.Padrao):
                 pg.circle(0, 0, largura)
 
 
-class CirculoRaiosCanto(tipos.Padrao):
+class CirculoRaiosCanto(base.Padrao):
     categoria = "circulos-tracos"
     raios: int = 1
 
-    def padrao(self, pg: py5.Py5Graphics, cores: tipos.CoresPadrao) -> None:
+    def padrao(self, pg: py5.Py5Graphics, cores: base.CoresPadrao) -> None:
         """Implementa padrão."""
         pg.stroke_weight(self.traco)
         pg.rect_mode(py5.CENTER)

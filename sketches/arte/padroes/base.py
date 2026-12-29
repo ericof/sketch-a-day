@@ -1,3 +1,5 @@
+"""Classes base: padrão, cores, borda e célula."""
+
 from dataclasses import dataclass
 
 import py5

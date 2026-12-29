@@ -1,14 +1,14 @@
-from .. import tipos
+from .. import base
 from ._biblioteca import registra_padrao
 
 import py5
 
 
 @registra_padrao()
-class AzulejoQuadradoRaios(tipos.Padrao):
+class AzulejoQuadradoRaios(base.Padrao):
     categoria = "bulcao"
 
-    def padrao(self, pg: py5.Py5Graphics, cores: tipos.CoresPadrao) -> None:
+    def padrao(self, pg: py5.Py5Graphics, cores: base.CoresPadrao) -> None:
         """Implementa padrão."""
         pg.stroke_weight(self.traco)
         # Quadrado
@@ -41,7 +41,7 @@ class AzulejoQuadradoRaios(tipos.Padrao):
                 )
 
 
-class AzulejoTresTracosBase(tipos.Padrao):
+class AzulejoTresTracosBase(base.Padrao):
     categoria = "bulcao_tres_tracos"
     raios: int = 3
     traco_mult: int = 5
@@ -79,7 +79,7 @@ class AzulejoTresTracosBase(tipos.Padrao):
                 largura -= (traco * 2) + espaco
                 altura -= (traco * 2) + espaco
 
-    def padrao(self, pg: py5.Py5Graphics, cores: tipos.CoresPadrao) -> None:
+    def padrao(self, pg: py5.Py5Graphics, cores: base.CoresPadrao) -> None:
         """Implementa padrão."""
         for distancia, nome_cor in self.grupos:
             cor = getattr(cores, nome_cor)
@@ -118,7 +118,7 @@ class AzulejoTresTracos3(AzulejoTresTracosBase):
                 pg.line(*reta)
         return retas
 
-    def padrao(self, pg: py5.Py5Graphics, cores: tipos.CoresPadrao) -> None:
+    def padrao(self, pg: py5.Py5Graphics, cores: base.CoresPadrao) -> None:
         """Implementa padrão."""
         traco = self.traco * self.traco_mult
         espaco = self.traco * self.espaco_mult * 0.5
@@ -132,10 +132,10 @@ class AzulejoTresTracos3(AzulejoTresTracosBase):
 
 
 @registra_padrao()
-class AzulejoCirculoTriangulo(tipos.Padrao):
+class AzulejoCirculoTriangulo(base.Padrao):
     categoria = "bulcao"
 
-    def padrao(self, pg: py5.Py5Graphics, cores: tipos.CoresPadrao) -> None:
+    def padrao(self, pg: py5.Py5Graphics, cores: base.CoresPadrao) -> None:
         """Implementa padrão."""
         pg.stroke_weight(self.traco)
         # Triangulo

@@ -1,3 +1,5 @@
+"""Grades regulares e irregulares."""
+
 import numpy as np
 
 

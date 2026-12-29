@@ -1,3 +1,5 @@
+"""Polígonos regulares: vértices e formas do py5."""
+
 import numpy as np
 import py5
 
@@ -47,4 +49,41 @@ def gera_poligono_regular(
     with forma.begin_closed_shape():
         for x, y in vertices:
             forma.vertex(x, y)
+    return forma
+
+
+def gera_forma(lados: int = 3) -> py5.Py5Shape:
+    """Gera um polígono de lado 1, percorrendo as arestas a partir da origem.
+
+    Ao contrário de :func:`gera_poligono_regular`, não é centralizado. Serve
+    para ser desenhado com posição e tamanho: ``py5.shape(forma, x, y, l, a)``.
+
+    :param lados: número de lados.
+    :returns: forma do polígono.
+    """
+    pontos = []
+    x, y = 0, 0
+    largura = 1
+    passo = 360 / lados
+    for i in range(lados):
+        angulo = i * passo
+        x += np.cos(py5.radians(angulo)) * largura
+        y += np.sin(py5.radians(angulo)) * largura
+        pontos.append((x, y))
+    forma = py5.create_shape()
+    with forma.begin_closed_shape():
+        for x, y in pontos:
+            forma.vertex(x, y)
+    return forma
+
+
+def gera_hexagono() -> py5.Py5Shape:
+    forma = gera_forma(6)
+    forma.rotate(py5.radians(30))
+    return forma
+
+
+def gera_octagono() -> py5.Py5Shape:
+    forma = gera_forma(8)
+    forma.rotate(py5.radians(45))
     return forma
