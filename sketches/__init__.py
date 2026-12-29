@@ -1,7 +1,7 @@
 from pathlib import Path
 
 
-__version__ = "2025.06.30"
+__version__ = "20270101.1"
 
 ROOT_DIR = Path(__file__).parent
 TEMPLATES_DIR = ROOT_DIR / "_template"

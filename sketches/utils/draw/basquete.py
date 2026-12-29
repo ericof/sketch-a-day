@@ -234,7 +234,7 @@ def calcula_bola_basquete(spec: BolaSpec) -> DadosBola:
 
 def _desenha_patch_textura(
     patch: PatchEsfera,
-    textura: "py5.Py5Graphics",
+    textura: py5.Py5Graphics,
 ) -> None:
     """Renderiza um patch curvo com textura mapeada via QUAD_STRIP.
 
@@ -271,7 +271,7 @@ def desenha_bola_basquete(
     cor_bola: int | None = None,
     cor_costura: int | None = None,
     espessura_costura: float = 2.5,
-    textura_texto: "py5.Py5Graphics | None" = None,
+    textura_texto: py5.Py5Graphics | None = None,
 ) -> None:
     """Renderiza a bola de basquete usando dados pré-calculados.
 
