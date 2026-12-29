@@ -67,7 +67,7 @@ cores = [
     "#FFFFFF", "#EAF3FF", "#D4E7FF", "#BFDBFF", "#A9CFFF", "#94C3FF", "#7EB7FF",
     "#69AAFF", "#539EFF", "#3E92FF", "#2886FF", "#137AFF", "#006EFF",
 ]
-ref = "Paleta de 13 tons de amarelo"
+ref = "Paleta de 13 tons de azul"
 
 [simples.brasil-01]
 cores = ["#009739", "#FFCC29", "#002776", "#FFFFFF"]
