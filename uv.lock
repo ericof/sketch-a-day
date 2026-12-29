@@ -3607,24 +3607,18 @@ name = "sketches"
 source = { editable = "." }
 default-groups = ["build", "dev"]
 dependencies = [
-    { name = "cairosvg" },
     { name = "gitpython" },
-    { name = "install-jdk" },
+    { name = "matplotlib" },
+    { name = "numpy" },
     { name = "opencv-python" },
     { name = "opensimplex" },
-    { name = "osmnx" },
+    { name = "pillow" },
     { name = "plone-client" },
     { name = "prettyconf" },
     { name = "py5" },
-    { name = "pymunk" },
-    { name = "python-slugify" },
-    { name = "requests" },
-    { name = "scikit-learn" },
+    { name = "scipy" },
     { name = "shapely" },
-    { name = "sounddevice" },
-    { name = "trimesh" },
     { name = "typer" },
-    { name = "wordcloud" },
 ]
 
 [package.dev-dependencies]
@@ -3638,27 +3632,34 @@ dev = [
     { name = "pytest" },
     { name = "ruff" },
 ]
+extras = [
+    { name = "cairosvg" },
+    { name = "install-jdk" },
+    { name = "pymunk" },
+    { name = "python-slugify" },
+    { name = "scikit-learn" },
+    { name = "sounddevice" },
+    { name = "trimesh" },
+    { name = "wordcloud" },
+]
+mapas = [
+    { name = "osmnx" },
+]
 
 [package.metadata]
 requires-dist = [
-    { name = "cairosvg" },
     { name = "gitpython" },
-    { name = "install-jdk" },
+    { name = "matplotlib" },
+    { name = "numpy" },
     { name = "opencv-python" },
     { name = "opensimplex" },
-    { name = "osmnx", specifier = ">=2.0.4" },
+    { name = "pillow" },
     { name = "plone-client", specifier = ">=1.0.0a5" },
     { name = "prettyconf" },
     { name = "py5" },
-    { name = "pymunk" },
-    { name = "python-slugify", specifier = ">=8.0.4" },
-    { name = "requests" },
-    { name = "scikit-learn" },
+    { name = "scipy" },
     { name = "shapely" },
-    { name = "sounddevice" },
-    { name = "trimesh" },
     { name = "typer" },
-    { name = "wordcloud", specifier = ">=1.9.4" },
 ]
 
 [package.metadata.requires-dev]
@@ -3672,6 +3673,17 @@ dev = [
     { name = "pytest" },
     { name = "ruff" },
 ]
+extras = [
+    { name = "cairosvg" },
+    { name = "install-jdk" },
+    { name = "pymunk" },
+    { name = "python-slugify", specifier = ">=8.0.4" },
+    { name = "scikit-learn" },
+    { name = "sounddevice" },
+    { name = "trimesh" },
+    { name = "wordcloud", specifier = ">=1.9.4" },
+]
+mapas = [{ name = "osmnx", specifier = ">=2.0.4" }]
 
 [[package]]
 name = "smmap"

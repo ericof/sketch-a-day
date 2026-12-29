@@ -20,24 +20,18 @@ classifiers = [
     "Programming Language :: Python :: 3.14",
 ]
 dependencies = [
-    "py5",
-    "CairoSVG",
-    "opencv-python",
-    "pymunk",
-    "scikit-learn",
-    "prettyconf",
-    "typer",
-    "requests",
     "gitpython",
-    "shapely",
-    "trimesh",
+    "matplotlib",
+    "numpy",
+    "opencv-python",
     "opensimplex",
-    "install-jdk",
-    "sounddevice",
-    "osmnx>=2.0.4",
-    "wordcloud>=1.9.4",
-    "python-slugify>=8.0.4",
+    "pillow",
     "plone-client>=1.0.0a5",
+    "prettyconf",
+    "py5",
+    "scipy",
+    "shapely",
+    "typer",
 ]
 
 [tool.hatch.version]
@@ -53,6 +47,22 @@ dev = [
     "pyright",
     "pytest",
     "ruff",
+]
+
+# Bibliotecas para sketches específicos, fora da instalação padrão:
+# uv sync --group extras --group mapas
+extras = [
+    "CairoSVG",
+    "install-jdk",
+    "pymunk",
+    "python-slugify>=8.0.4",
+    "scikit-learn",
+    "sounddevice",
+    "trimesh",
+    "wordcloud>=1.9.4",
+]
+mapas = [
+    "osmnx>=2.0.4",
 ]
 
 [project.urls]
