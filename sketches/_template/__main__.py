@@ -8,9 +8,10 @@ Sketch,py5,CreativeCoding
 
 from dataclasses import dataclass
 from sketches import info
-from sketches.utils.draw import canvas
-from sketches.utils.helpers import paineis as p
-from sketches.utils.helpers import timing
+from sketches.estudio import captura
+from sketches.estudio import moldura
+from sketches.estudio import painel as p
+from sketches.estudio import tempo
 
 import py5
 
@@ -82,7 +83,7 @@ def setup():
     """Inicializa o sketch.
 
     Define a janela com painel de teclas e desenho
-    (:data:`~sketches.utils.helpers.paineis.JANELA`), ativa P3D e o
+    (:data:`~sketches.estudio.painel.JANELA`), ativa P3D e o
     modo de cor HSB e chama :func:`inicializa`.
     """
     global teclado
@@ -104,7 +105,7 @@ def desenha(configuracoes: Configuracoes):
     p.camera_desenho()
     py5.background(cor_fundo)
     # Credits and go
-    canvas.sketch_frame(
+    moldura.sketch_frame(
         sketch,
         cor_fundo,
         "large_transparent_white",
@@ -124,7 +125,7 @@ def draw():
     if tecla_pendente is None:
         desenha(configuracoes)
         return
-    with timing.report_time(f"Frame após tecla {tecla_pendente!r}"):
+    with tempo.report_time(f"Frame após tecla {tecla_pendente!r}"):
         desenha(configuracoes)
     tecla_pendente = None
 
@@ -133,7 +134,7 @@ def key_pressed():
     """Trata atalhos de teclado, delegando ao :data:`teclado`.
 
     O tratamento de cada tecla é medido com
-    :func:`~sketches.utils.helpers.timing.report_time`, seguido dos
+    :func:`~sketches.estudio.tempo.report_time`, seguido dos
     parâmetros atuais; :func:`draw` mede o frame seguinte. Teclas fora
     do :data:`teclado` são ignoradas.
     """
@@ -141,7 +142,7 @@ def key_pressed():
     if teclado is None:
         return
     key = py5.key
-    with timing.report_time(f"Tecla {key!r}"):
+    with tempo.report_time(f"Tecla {key!r}"):
         tratada = teclado.trata(key)
     if tratada:
         if configuracoes:
@@ -152,7 +153,7 @@ def key_pressed():
 def save_and_close():
     """Pausa o loop, salva o PNG do desenho (sem o painel) e encerra."""
     py5.no_loop()
-    p.salva_desenho(sketch)
+    captura.salva_desenho(sketch)
     py5.exit_sketch()
 
 

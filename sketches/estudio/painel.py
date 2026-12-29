@@ -7,27 +7,27 @@ esquerda, com as teclas do sketch e seus valores atuais, e o desenho em
 Uso num sketch P3D::
 
     def setup():
-        py5.size(*paineis.JANELA, py5.P3D)
+        py5.size(*painel.JANELA, py5.P3D)
 
     def draw():
-        paineis.camera_desenho()
+        painel.camera_desenho()
         py5.background(cor_fundo)
         ...  # desenho em 0..largura, como num sketch 1:1
-        canvas.sketch_frame(sketch, ...)
-        paineis.desenha_painel(teclado)
+        moldura.sketch_frame(sketch, ...)
+        painel.desenha_painel(teclado)
 
     def key_pressed():
         teclado.trata(py5.key)
 
     def save_and_close():
         py5.no_loop()
-        paineis.salva_desenho(sketch)
+        captura.salva_desenho(sketch)
         py5.exit_sketch()
 
-    teclado = paineis.Teclado(configuracoes, [
-        paineis.Acao(" ", "salva e encerra", save_and_close),
-        paineis.Controle("tamanho", "tamanho", "+", "-", 2, limites=(10, 40)),
-        paineis.Controle("h_base", "matiz", ">", "<", 10, ciclo=360),
+    teclado = painel.Teclado(configuracoes, [
+        painel.Acao(" ", "salva e encerra", save_and_close),
+        painel.Controle("tamanho", "tamanho", "+", "-", 2, limites=(10, 40)),
+        painel.Controle("h_base", "matiz", ">", "<", 10, ciclo=360),
     ])
 
 ``py5.mouse_x`` continua em coordenadas da janela: no desenho, use
@@ -37,9 +37,7 @@ Uso num sketch P3D::
 from collections.abc import Callable
 from collections.abc import Sequence
 from dataclasses import dataclass
-from PIL import Image
 from sketches.info import DIMENSOES
-from sketches.info import SketchInfo
 
 import py5
 
@@ -308,23 +306,3 @@ def desenha_painel(
                 y += 42
     finally:
         py5.hint(py5.ENABLE_DEPTH_TEST)
-
-
-def salva_desenho(sketch: SketchInfo):
-    """Salva só o painel do desenho, sem o painel de teclas.
-
-    O arquivo tem sempre ``DIMENSOES.external`` pixels. ``get_pixels`` lê
-    pixels físicos: numa tela Retina, com densidade 2, o recorte tem o
-    dobro do lado e é reduzido pela média antes de salvar.
-
-    :param sketch: informações do sketch; definem caminho e formato.
-    """
-    largura, altura = DIMENSOES.external
-    densidade = py5.pixel_width // py5.width
-    recorte = py5.get_pixels(
-        LARGURA_PAINEL * densidade, 0, largura * densidade, altura * densidade
-    )
-    recorte.load_np_pixels()
-    # np_pixels é ARGB; o PNG leva só RGB.
-    imagem = Image.fromarray(recorte.np_pixels[:, :, 1:]).reduce(densidade)
-    imagem.save(sketch.path / f"{sketch.day}.{sketch.format}")

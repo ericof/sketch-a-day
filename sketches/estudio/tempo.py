@@ -1,3 +1,5 @@
+"""Medição do tempo de execução."""
+
 from collections.abc import Generator
 from contextlib import contextmanager
 from datetime import datetime

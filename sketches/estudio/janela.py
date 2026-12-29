@@ -1,3 +1,5 @@
+"""Título da janela durante processos demorados."""
+
 from contextlib import contextmanager
 
 

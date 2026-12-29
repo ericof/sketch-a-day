@@ -1,7 +1,6 @@
 from dataclasses import dataclass
 from sketches.utils.draw.cores import extrai_rgb
 from sketches.utils.draw.cores import lerp_color_rgba
-from sketches.utils.helpers.timing import report_time
 from typing import cast
 from typing import TypedDict
 
@@ -344,37 +343,4 @@ class Olho:
 
     def __call__(self) -> py5.Py5Graphics:
         """Iteracoes."""
-        with report_time("Calcula desenho"):
-            iteracoes = self.calcula_desenho()
-        with report_time("Gera imagem"):
-            pg = self.cria_image(iteracoes)
-        return pg
-
-
-if __name__ == "__main__":
-    from sketches.utils.helpers import recursos
-    from sketches.utils.helpers import window
-
-    dimensoes = (500, 250)
-
-    def setup():
-        py5.size(*dimensoes, py5.P3D)
-        py5.background(0)
-        py5.image_mode(py5.CENTER)
-        cores = CORES_PADRAO.copy()
-        cores["fundo_imagem"] = py5.color(255, 255, 255, 40)
-        pg = recursos.carrega_imagem_cache("__olho.png")
-        if pg is None:
-            with window.title("Calculando olho..."):
-                olho = Olho(
-                    noise_amp=95,
-                    dimensoes=dimensoes,
-                )
-            with window.title("Gerando olho..."):
-                pg = olho()
-            recursos.salva_imagem_cache(pg, "__olho.png")
-        with window.title("Exibindo olho..."), py5.push():
-            py5.translate(dimensoes[0] // 2, dimensoes[1] // 2)
-            py5.image(pg, 0, 0)
-
-    py5.run_sketch()
+        return self.cria_image(self.calcula_desenho())
