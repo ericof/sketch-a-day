@@ -5,6 +5,7 @@ from sketches.gestao.datas import process_day
 from sketches.gestao.datas import sketch_info_for_day
 from sketches.gestao.datas import sketch_path_for_day
 from sketches.gestao.galeria import update_readme
+from sketches.gestao.paletas import exibe_paletas
 from sketches.gestao.repositorio import commit_changes
 from sketches.gestao.repositorio import sketch_for_day
 from sketches.gestao.site import post_to_site
@@ -92,3 +93,15 @@ def run_all(day: Annotated[str, typer.Argument(help=DAY_HELP)]):
     typer.echo(f"Publish sketch for day {day} to ericof.com")
     url = post_to_site(sketch, commit_hash=commit_info.hexsha)
     typer.echo(f"Sketch for day {day} published on {url}")
+
+
+@app.command(name="palettes")
+def palettes(
+    name: Annotated[
+        str, typer.Argument(help="Part of a palette name, to show its color codes")
+    ] = "",
+):
+    """Show the available color palettes."""
+    if not exibe_paletas(name):
+        typer.echo(f"No palette matches {name!r}.", err=True)
+        raise typer.Exit(code=1)

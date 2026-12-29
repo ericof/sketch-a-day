@@ -29,6 +29,7 @@ dependencies = [
     "plone-client>=1.0.0a5",
     "prettyconf",
     "py5",
+    "rich",
     "scipy",
     "shapely",
     "typer",

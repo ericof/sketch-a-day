@@ -73,6 +73,10 @@ create: ## Create a new sketch
 	@echo "$(GREEN)==> Create a new sketch for a given date $(RESET)"
 	@uv run sketches create
 
+.PHONY: palettes
+palettes: ## Show the available color palettes
+	@uv run sketches palettes
+
 # Yesterday
 .PHONY: create-yesterday
 create-yesterday: ## Create a new sketch for yesterday
