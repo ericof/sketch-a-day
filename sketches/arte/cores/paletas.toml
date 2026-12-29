@@ -1,0 +1,211 @@
+# Paletas de cores. Cada tabela é uma paleta; o nome dela é o que vai em
+# gera_paleta("nome"). Cores em "#RRGGBB"; ref é opcional.
+
+[simples.laranja]
+cores = [
+    "#D24E01", "#DC6601", "#E27602", "#E88504", "#EC9005", "#EE9F27", "#F1B04C",
+    "#F5C77E", "#F9DDB1",
+]
+ref = "https://www.pinterest.com/pin/orange-color-palette--70437486736390/"
+
+[simples.mondrian]
+cores = ["#F7D744", "#D0341E", "#D0341E", "#120D2D", "#425AC6", "#CAC9D1"]
+ref = "https://www.colourlovers.com/palette/3991914/Mondrians_Crayons"
+
+[simples.azul]
+cores = [
+    "#0077B6", "#0096C7", "#00B4D8", "#023E8A", "#03045E", "#48CAE4", "#90E0EF",
+    "#ADE8F4", "#CAF0F8",
+]
+ref = "https://www.pinterest.com/pin/5136987069455448/"
+
+[simples.mandarin-redux]
+cores = [
+    "#F6724B", "#F87A4E", "#FA8251", "#FC8A55", "#D77653", "#B36252", "#8F4E51",
+    "#6D454E", "#4C3C4B", "#2B3349", "#283651", "#25395A", "#223C63",
+]
+ref = "Extrrapolation of mandarin"
+
+[simples.sunset-ocean]
+cores = [
+    "#F89999", "#DC8F9D", "#C086A1", "#A57DA5", "#8973A9", "#6E6AAD", "#5261B1",
+    "#3757B5", "#1B4EB9", "#0045BE",
+]
+ref = "Gradient from #F89999 to #0045BE"
+
+[simples.DJ1]
+cores = [
+    "#A1C8D9", "#21617D", "#000405", "#2A784C", "#52C491", "#A1C8D9", "#21617D",
+    "#000405",
+]
+ref = "https://www.colourlovers.com/palette/4962911/DJ_1"
+
+[simples.Navy-Orange]
+cores = [
+    "#FFB300", "#FFD700", "#00B2D0", "#00879E", "#003092", "#FFB300", "#FFD700",
+    "#00B2D0",
+]
+ref = "https://www.colourlovers.com/palette/4962954/navy_orange"
+
+[simples.Warhol]
+cores = [
+    "#FF007F", "#007FFF", "#FFFF33", "#00FFFF", "#40E0D0", "#FF1744", "#FF6F00",
+    "#008080", "#32CD32", "#FF00FF", "#800080", "#FFFF00", "#FF0000", "#87CEEB",
+    "#39FF14", "#FF69B4",
+]
+ref = "Andy Warhol's Marilyn Monroe"
+
+[simples.oliver-13]
+cores = [
+    "#FFFFFF", "#FFFBEA", "#FFF6D5", "#FFF0BF", "#FFEAA9", "#FFE493", "#FFDE7D",
+    "#FFD866", "#FFD250", "#FFCC3A", "#FFC624", "#FFB800", "#FF9600", "#FF7A00",
+]
+ref = "Paleta de 13 tons de amarelo"
+
+[simples.maria-12]
+cores = [
+    "#FFFFFF", "#EAF3FF", "#D4E7FF", "#BFDBFF", "#A9CFFF", "#94C3FF", "#7EB7FF",
+    "#69AAFF", "#539EFF", "#3E92FF", "#2886FF", "#137AFF", "#006EFF",
+]
+ref = "Paleta de 13 tons de amarelo"
+
+[simples.brasil-01]
+cores = ["#009739", "#FFCC29", "#002776", "#FFFFFF"]
+ref = "Paleta com as cores da bandeira do Brasil"
+
+[simples.brasil-02]
+cores = ["#FFCC29", "#002776"]
+ref = "Paleta com as cores da bandeira do Brasil"
+
+[simples.brasil-03]
+cores = ["#009739", "#FFCC29", "#002776"]
+ref = "Paleta com as cores da bandeira do Brasil"
+
+[simples.franca-01]
+cores = ["#0055A4", "#FFFFFF", "#EF4135"]
+ref = "Paleta com as cores da bandeira da França"
+
+[simples.italia-01]
+cores = ["#009246", "#FFFFFF", "#CE2B37"]
+ref = "Paleta com as cores da bandeira da Itália"
+
+[simples.basco-01]
+cores = ["#D52B1E", "#007A33", "#FFFFFF"]
+ref = "Paleta com as cores da bandeira do País Basco"
+
+[simples.laranja-01]
+cores = [
+    "#FFD67B", "#FFD068", "#FFCA55", "#FFC342", "#FFBD2F", "#FFB61C", "#FFA80A",
+    "#FF9600", "#FF8300", "#FF7000", "#FF5D00", "#FF4900", "#FF3500",
+]
+ref = "Paleta com tonalidades de laranja"
+
+[simples.laranja-02]
+cores = [
+    "#FF9600", "#FF8C00", "#FF8800", "#FF8400", "#FF8300", "#FF7F00", "#FF7B00",
+    "#FF7700", "#FF7300", "#FF7000",
+]
+ref = "Paleta com tonalidades de laranja"
+
+[simples.tons-azul-01]
+cores = [
+    "#3757B5", "#2F53B6", "#2750B7", "#214DB8", "#1B4EB9", "#174ABA", "#1247BB",
+    "#0C45BC", "#0643BD", "#0045BE",
+]
+ref = "Paleta com tonalidades de azul"
+
+[simples.pycon-colombia-2025]
+cores = [
+    "#FFA1D1", "#FF8AC6", "#F773B8", "#F65CAD", "#F445A2", "#F137A6", "#DB3296",
+    "#C52D87", "#AF2977", "#9A2468", "#851F58",
+]
+ref = "Paleta de cores para a PyCon Colombia 2025"
+
+[simples.bright-colors]
+cores = [
+    "#FF4C4C", "#00FFCC", "#FF9900", "#3366FF", "#FFD700", "#9933FF", "#00CC66",
+    "#FF33CC", "#00CFFF", "#FF66B2",
+]
+
+[simples.pastel]
+cores = [
+    "#B85858", "#C2854B", "#D1B85A", "#7CA982", "#6AA8A2", "#5F84B4", "#8476B9",
+    "#B06CA8", "#C78096", "#A9A88F",
+]
+
+[simples.bege-01]
+cores = ["#F7D897", "#F9E1A7", "#FBE9B7", "#FDF1C7", "#FFF9D7"]
+
+[simples.bege-02]
+cores = ["#A66A2C", "#B17534", "#BB803B", "#C58B43", "#CF964B", "#D9A153"]
+
+[simples.azul-01]
+cores = ["#7EB7FF", "#94C3FF", "#A9CFFF", "#BFDBFF", "#D4E7FF"]
+
+[simples.azul-02]
+cores = ["#137AFF", "#2886FF", "#3E92FF", "#539EFF", "#69AAFF"]
+
+[simples.verde-01]
+cores = ["#7EFFB7", "#94FFC3", "#A9FFCF", "#BFFFDB", "#D4FFE7"]
+
+[simples.verde-02]
+cores = ["#13FF7A", "#28FF86", "#3EFF92", "#53FF9E", "#69FFAA"]
+
+[simples.Okazz-230905a]
+cores = [
+    "#235789", "#C1292E", "#F1D302", "#FFFFFF", "#D67AB1", "#FF8C42", "#81C14B",
+    "#2E933C", "#E4572E", "#17BEBB",
+]
+
+[simples.south-africa]
+cores = ["#007749", "#FFB612", "#000000", "#DE3831", "#002395", "#FFFFFF"]
+
+[simples.op-2363803]
+cores = ["#F71735", "#067BC2", "#FFC247", "#3BD89F", "#81CFE5", "#F654A9", "#2F0A30"]
+
+[simples.op-1726494-01]
+cores = ["#0E131F", "#38405F", "#59546C", "#8B939C", "#FF0035"]
+
+[simples.op-1726494-02]
+cores = ["#5AA9E6", "#7FC8F8", "#F9F9F9", "#FFE45E", "#FF6392"]
+
+[simples.op-1726494-03]
+cores = ["#171738", "#2E1760", "#3423A6", "#7180B9", "#DFF3E4"]
+
+[simples.op-1726494-04]
+cores = ["#CAE509", "#81CFE5", "#15B097", "#D1603D", "#F40076"]
+
+[simples.op-1726494-05]
+cores = ["#EFEFEF", "#3454D1", "#34D1BF", "#070707", "#D1345B"]
+
+[simples.op-1726494-06]
+cores = ["#12355B", "#420039", "#D72638", "#FFFFFF", "#FF570A"]
+
+[simples.op-1726494-07]
+cores = ["#FCFCFC", "#F7567C", "#FFFAE3", "#99E1D9", "#5D576B"]
+
+[simples.op-1726494-08]
+cores = ["#F78E2C", "#FDD903", "#CAE509", "#81CFE5", "#15B097"]
+
+[simples.op-1307209]
+cores = ["#F85A3E", "#29339B", "#B7990D", "#44001A", "#51A3A3"]
+
+[simples.msx1]
+cores = [
+    "#000000", "#010101", "#3EB849", "#74D07D", "#5955E0", "#8076F1", "#B95E51",
+    "#65DBEF", "#DB6559", "#FF897D", "#CCC35E", "#DED087", "#3AA241", "#B766B5",
+    "#CCCCCC", "#FFFFFF",
+]
+
+[simples.orange-blau]
+cores = ["#7EC0E0", "#1C8EAF", "#032035", "#FDAA08", "#F87109"]
+
+# Cada item de uma paleta composta é um par de cores.
+[compostas.ouro-azul]
+cores = [
+    ["#FFF6D5", "#006EFF"], ["#FFF0BF", "#137AFF"], ["#FFEAA9", "#2886FF"],
+    ["#FFE493", "#3E92FF"], ["#FFDE7D", "#539EFF"], ["#FFD866", "#69AAFF"],
+    ["#FFD250", "#7EB7FF"], ["#FFCC3A", "#94C3FF"], ["#FFC624", "#A9CFFF"],
+    ["#FFB800", "#BFDBFF"], ["#FF9600", "#D4E7FF"], ["#FF7A00", "#EAF3FF"],
+]
+ref = "Paleta de tons de amarelo e azul"

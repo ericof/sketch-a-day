@@ -1,8 +1,12 @@
-"""Conversão e interpolação de cores."""
+"""Conversão e interpolação de cores.
 
-from functools import cache
+As funções leem os componentes direto do inteiro da cor (``0xAARRGGBB``).
+Por isso não dependem do ``color_mode`` ativo nem de um sketch rodando.
+"""
 
-import numpy as np
+from functools import lru_cache
+
+import colorsys
 import py5
 
 
@@ -10,15 +14,14 @@ def rgb_hex_to_hsb(cor: str) -> tuple[float, float, float]:
     """Converte uma cor RGB hexadecimal em HSB.
 
     :param cor: Cor no formato hexadecimal ``rrggbb`` (com ou sem ``#`` inicial).
-    :returns: Tupla ``(H, S, B)`` com matiz em [0, 360) e saturacao/brilho em
+    :returns: Tupla ``(H, S, B)`` com matiz em [0, 360) e saturação/brilho em
         [0, 100].
-    :raises ValueError: Se a string nao tiver 6 digitos hexadecimais.
+    :raises ValueError: Se a string não tiver 6 dígitos hexadecimais.
     """
-    cor = cor[1:] if cor.startswith("#") else cor
+    cor = cor.removeprefix("#")
     if len(cor) != 6:
         raise ValueError("A cor deve estar no formato RGB (6 caracteres).")
-    r, g, b = int(cor[0:2], 16), int(cor[2:4], 16), int(cor[4:6], 16)
-    return rgb_to_hsb(r, g, b)
+    return rgb_to_hsb(int(cor[0:2], 16), int(cor[2:4], 16), int(cor[4:6], 16))
 
 
 def rgb_to_hsb(r: float, g: float, b: float) -> tuple[float, float, float]:
@@ -27,72 +30,47 @@ def rgb_to_hsb(r: float, g: float, b: float) -> tuple[float, float, float]:
     :param r: Componente vermelho em [0, 255].
     :param g: Componente verde em [0, 255].
     :param b: Componente azul em [0, 255].
-    :returns: Tupla ``(H, S, B)`` com matiz em [0, 360), saturacao e brilho
+    :returns: Tupla ``(H, S, B)`` com matiz em [0, 360), saturação e brilho
         em [0, 100].
     """
-    rgb = np.asarray(np.array([r, g, b]), dtype=float)
-    if rgb.ndim == 1:
-        rgb = rgb[np.newaxis, :]
-
-    # Normalize RGB values to [0, 1]
-    rgb = rgb / 255.0
-
-    # Extract channels
-    r, g, b = rgb[:, 0], rgb[:, 1], rgb[:, 2]
-
-    # Compute Brightness
-    brightness = np.max(rgb, axis=1)
-
-    # Compute Saturation
-    delta = np.max(rgb, axis=1) - np.min(rgb, axis=1)
-    saturation = np.where(brightness == 0, 0, delta / brightness)
-
-    # Compute Hue
-    hue = np.zeros_like(brightness)
-    mask = delta > 0
-
-    # Red is the max
-    hue[mask & (brightness == r)] = (60 * (g[mask] - b[mask]) / delta[mask]) % 360
-    # Green is the max
-    hue[mask & (brightness == g)] = (60 * (b[mask] - r[mask]) / delta[mask]) + 120
-    # Blue is the max
-    hue[mask & (brightness == b)] = (60 * (r[mask] - g[mask]) / delta[mask]) + 240
-
-    hsb = (
-        float(hue[0]),
-        float(saturation[0]) * 100,
-        float(brightness[0]) * 100,
-    )
-    return hsb
+    h, s, v = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)
+    return h * 360, s * 100, v * 100
 
 
-def extrai_rgb(cor: int) -> tuple[float, float, float]:
-    """Extrai os componentes R G B de uma cor."""
-    return (py5.red(cor), py5.green(cor), py5.blue(cor))
+def extrai_rgb(cor: int) -> tuple[int, int, int]:
+    """Extrai os componentes R, G e B de uma cor.
 
-
-def extrai_rgba(cor: int) -> tuple[float, float, float, float]:
-    """Extrai os componentes R, G, B e A de uma cor."""
-    return (py5.red(cor), py5.green(cor), py5.blue(cor), py5.alpha(cor))
-
-
-@cache
-def lerp_color_rgba(
-    cor_1: int, cor_2: int, t, t_min_max: tuple[int, int] = (0, 1)
-) -> int:
-    """Calcula uma cor intermediaria entre duas cores, interpolando RGBA.
-
-    :param cor_1: Cor inicial, usada quando ``t`` esta no minimo.
-    :param cor_2: Cor final, usada quando ``t`` esta no maximo.
-    :param t: Fator de interpolacao, restringido a ``t_min_max``.
-    :param t_min_max: Faixa ``(min, max)`` usada para limitar ``t``.
-    :returns: Cor interpolada como inteiro py5.
+    :param cor: Cor do py5.
+    :returns: Componentes em [0, 255], em qualquer ``color_mode``.
     """
-    r1, g1, b1, a1 = extrai_rgba(cor_1)
-    r2, g2, b2, a2 = extrai_rgba(cor_2)
-    t = py5.constrain(t, *t_min_max)
-    r = float(py5.lerp(r1, r2, t))
-    g = float(py5.lerp(g1, g2, t))
-    b = float(py5.lerp(b1, b2, t))
-    a = float(py5.lerp(a1, a2, t))
-    return py5.color(r, g, b, a)
+    return (cor >> 16) & 0xFF, (cor >> 8) & 0xFF, cor & 0xFF
+
+
+def extrai_rgba(cor: int) -> tuple[int, int, int, int]:
+    """Extrai os componentes R, G, B e A de uma cor.
+
+    :param cor: Cor do py5.
+    :returns: Componentes em [0, 255], em qualquer ``color_mode``.
+    """
+    return *extrai_rgb(cor), (cor >> 24) & 0xFF
+
+
+@lru_cache(maxsize=65_536)
+def lerp_color_rgba(
+    cor_1: int, cor_2: int, t: float, t_min_max: tuple[float, float] = (0, 1)
+) -> int:
+    """Calcula uma cor intermediária entre duas cores, interpolando RGBA.
+
+    :param cor_1: Cor inicial, usada quando ``t`` está no mínimo.
+    :param cor_2: Cor final, usada quando ``t`` está no máximo.
+    :param t: Fator de interpolação, restringido a ``t_min_max``.
+    :param t_min_max: Faixa ``(min, max)`` usada para limitar ``t``.
+    :returns: Cor interpolada; a mesma em qualquer ``color_mode``.
+    """
+    minimo, maximo = t_min_max
+    t = min(max(t, minimo), maximo)
+    pares = zip(extrai_rgba(cor_1), extrai_rgba(cor_2), strict=True)
+    # Faixas além de [0, 1] extrapolam; cada canal continua em [0, 255].
+    canais = (min(max(round(a + (b - a) * t), 0), 255) for a, b in pares)
+    # Em hexadecimal, py5.color ignora o color_mode.
+    return py5.color("#" + "".join(f"{canal:02X}" for canal in canais))
