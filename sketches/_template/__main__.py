@@ -7,15 +7,15 @@ Sketch,py5,CreativeCoding
 """
 
 from dataclasses import dataclass
+from sketches import info
 from sketches.utils.draw import canvas
 from sketches.utils.helpers import paineis as p
-from sketches.utils.helpers import sketches as helpers
 from sketches.utils.helpers import timing
 
 import py5
 
 
-sketch = helpers.info_for_sketch(__file__, __doc__)
+sketch = info.info_for_sketch(__file__, __doc__)
 
 
 @dataclass

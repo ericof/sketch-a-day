@@ -1,17 +1,19 @@
-from .create import create_new_sketch
-from .readme import update_readme
-from .repo import commit_changes
-from .site import post_to_site
-from sketches.utils.helpers.dates import process_day
-from sketches.utils.helpers.paths import sketch_path_for_day
-from sketches.utils.helpers.sketches import sketch_for_day
-from sketches.utils.helpers.sketches import sketch_info_for_day
+"""Linha de comando ``sketches``."""
+
+from sketches.gestao.criacao import create_new_sketch
+from sketches.gestao.datas import process_day
+from sketches.gestao.datas import sketch_info_for_day
+from sketches.gestao.datas import sketch_path_for_day
+from sketches.gestao.galeria import update_readme
+from sketches.gestao.repositorio import commit_changes
+from sketches.gestao.repositorio import sketch_for_day
+from sketches.gestao.site import post_to_site
 from typing import Annotated
 
 import typer
 
 
-DAY_HELP = "Day of the sketch in YYYY-MM-DD format, e.g., 2025-01-01"
+DAY_HELP = "Day of the sketch in YYYY-MM-DD format, e.g., 2027-01-01"
 
 
 app = typer.Typer(no_args_is_help=True)

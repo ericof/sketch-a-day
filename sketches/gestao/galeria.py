@@ -1,6 +1,6 @@
 from pathlib import Path
-from sketches.utils.data import SketchInfo
-from sketches.utils.helpers.paths import sketch_path_for_day
+from sketches.gestao.datas import sketch_path_for_day
+from sketches.info import SketchInfo
 
 
 PLACEHOLDER = "<!-- Next Item -->"

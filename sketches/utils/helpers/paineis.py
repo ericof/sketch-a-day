@@ -38,8 +38,8 @@ from collections.abc import Callable
 from collections.abc import Sequence
 from dataclasses import dataclass
 from PIL import Image
-from sketches.utils.data import SketchInfo
-from sketches.utils.helpers.sketches import DIMENSOES
+from sketches.info import DIMENSOES
+from sketches.info import SketchInfo
 
 import py5
 

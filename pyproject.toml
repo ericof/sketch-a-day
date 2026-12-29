@@ -58,7 +58,7 @@ Homepage = "https://ericof.com/en/sketches"
 Source = "https://github.com/ericof/sketch-a-day"
 
 [project.scripts]
-sketches = 'sketches.utils.cli:app'
+sketches = 'sketches.gestao.cli:app'
 
 [build-system]
 requires = ["hatchling"]

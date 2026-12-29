@@ -1,7 +1,13 @@
+"""Informações de um sketch: dimensões, título, tags e arquivos.
+
+Não importa o py5 nem outro módulo do projeto.
+"""
+
 from dataclasses import dataclass
 from datetime import date
-from datetime import datetime
 from pathlib import Path
+
+import ast
 
 
 @dataclass
@@ -88,17 +94,44 @@ class SketchInfo:
         return self.filepath.exists()
 
 
-@dataclass
-class Sketch:
-    """Sketch data."""
+DIMENSOES = SketchSize(
+    external=(1000, 1000),
+    internal=(800, 800),
+)
 
-    info: SketchInfo
-    commit_hash: str | None = None
-    commit_date: datetime | None = None
-    url: str = ""
 
-    def code(self):
-        """Sketch code data."""
-        info = self.info
-        code_file = info.path / "__main__.py"
-        return code_file.read_text()
+def info_for_sketch(__file: str, __doc: str) -> SketchInfo:
+    """Extrai informações de um sketch a partir do seu __file__ e __doc__.
+
+    :param __file: Caminho do arquivo do sketch (__file__).
+    :param __doc: Docstring do módulo do sketch (__doc__).
+    :returns: Informações do sketch.
+    """
+    doc_parts = __doc.split("\n")
+    title, description, alt, other_credits, format_, tags = doc_parts[:6]
+    other_credits = other_credits.replace("|", "\n")
+    tags = tags.split(",")
+    parent_folder = Path(__file).parent
+    return SketchInfo(
+        path=parent_folder,
+        title=title,
+        description=description,
+        other_credits=other_credits,
+        alt=alt,
+        format=format_,
+        tags=tags,
+        size=DIMENSOES,
+    )
+
+
+def info_do_arquivo(arquivo: Path) -> SketchInfo:
+    """Lê as informações de um sketch sem executar o arquivo.
+
+    :param arquivo: caminho do ``__main__.py`` do sketch.
+    :returns: informações do sketch.
+    :raises ValueError: se o arquivo não tiver docstring.
+    """
+    doc = ast.get_docstring(ast.parse(arquivo.read_text()), clean=False)
+    if doc is None:
+        raise ValueError(f"Sketch sem docstring: {arquivo}")
+    return info_for_sketch(str(arquivo), doc)

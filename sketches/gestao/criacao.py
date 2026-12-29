@@ -1,5 +1,5 @@
 from sketches import TEMPLATES_DIR
-from sketches.utils.helpers.paths import sketch_path_for_day
+from sketches.gestao.datas import sketch_path_for_day
 
 import shutil
 

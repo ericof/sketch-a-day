@@ -1,6 +1,6 @@
 from .formas import criar_mascara_furo
 from dataclasses import dataclass
-from sketches.utils.data import SketchInfo
+from sketches.info import SketchInfo
 
 import py5
 
