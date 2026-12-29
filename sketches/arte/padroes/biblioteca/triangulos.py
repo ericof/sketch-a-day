@@ -21,10 +21,10 @@ class TrianguloCantoDividido(base.Padrao):
 
     def padrao(self, pg: py5.Py5Graphics, cores: base.CoresPadrao) -> None:
         """Implementa padrão."""
-        pg.stroke(self.traco)
+        pg.stroke_weight(self.traco)
         meio_x, meio_y = self.centro
         pg.triangle(-meio_x, -meio_y, -meio_x, meio_y, meio_x, meio_y)
-        with py5.push():
+        with pg.push():
             pg.fill(cores.traco)
             pg.triangle(0, 0, -meio_x, meio_y, meio_x, meio_y)
 

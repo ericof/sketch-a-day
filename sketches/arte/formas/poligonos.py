@@ -24,7 +24,7 @@ def vertices_poligono_regular(
         raise ValueError("O polígono deve ter pelo menos 3 lados.")
 
     # Cálculo do raio máximo para caber na área disponível
-    raio_max = min(largura / 2, altura / np.cos(np.pi / lados))
+    raio_max = min(largura, altura) / 2
 
     # Centro do polígono
     centro_x = largura / 2

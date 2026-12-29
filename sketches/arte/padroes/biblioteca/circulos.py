@@ -45,11 +45,11 @@ class CirculoConncentrico(base.Padrao):
         """Implementa padrão."""
         pg.stroke_weight(self.traco)
         pg.ellipse_mode(py5.CENTER)
-        with py5.push():
+        with pg.push():
             pg.fill(cores.traco)
             pg.stroke(cores.preenchimento)
             pg.circle(0, 0, self.largura // 2)
-        with py5.push():
+        with pg.push():
             pg.stroke(cores.traco)
             pg.fill(cores.preenchimento)
             pg.circle(0, 0, self.largura // 3)
@@ -63,7 +63,7 @@ class RaiosCanto(base.Padrao):
         """Implementa padrão."""
         pg.stroke_weight(self.traco)
         pg.ellipse_mode(py5.CENTER)
-        with py5.push():
+        with pg.push():
             pg.no_fill()
             limite = int(self.largura * 2)
             for raio in range(limite, 5, -10):
@@ -82,7 +82,7 @@ class CirculosRaios(base.Padrao):
         largura_max = self.largura * passo
         largura_min = 5
         largura = largura_max
-        with py5.push():
+        with pg.push():
             pg.no_fill()
             while largura > largura_min:
                 pg.circle(0, 0, largura)
@@ -102,7 +102,7 @@ class Circulo3Raios(base.Padrao):
         largura_min = 5
         meio = (largura_max - largura_min) / 2 + largura_min
         larguras = [largura_max, meio, largura_min]
-        with py5.push():
+        with pg.push():
             pg.no_fill()
             for largura in larguras:
                 pg.circle(0, 0, largura)
@@ -121,7 +121,7 @@ class CirculoRaiosCanto(base.Padrao):
         largura_min = int(self.largura * (limite - 1))
         passo = int((largura_max - largura_min) / self.raios)
         larguras = list(range(largura_min, largura_max + 10, passo))
-        with py5.push():
+        with pg.push():
             pg.no_fill()
             for largura in larguras:
                 pg.circle(*self.centro, largura)

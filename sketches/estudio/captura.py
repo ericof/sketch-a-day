@@ -10,30 +10,39 @@ import py5
 import tempfile
 
 
-def save_sketch_image(sketch: SketchInfo):
-    img_path = sketch.path / f"{sketch.day}.{sketch.format}"
-    img = py5.get_pixels()
-    img.save(img_path)
+def _salva_recorte(sketch: SketchInfo, x: int, largura: int, altura: int):
+    """Salva um recorte da janela, em pixels lógicos.
 
-
-def salva_desenho(sketch: SketchInfo):
-    """Salva só o painel do desenho, sem o painel de teclas.
-
-    O arquivo tem sempre ``DIMENSOES.external`` pixels. ``get_pixels`` lê
-    pixels físicos: numa tela Retina, com densidade 2, o recorte tem o
-    dobro do lado e é reduzido pela média antes de salvar.
+    ``get_pixels`` lê pixels físicos: numa tela Retina, com densidade 2, o
+    recorte tem o dobro do lado e é reduzido pela média antes de salvar.
 
     :param sketch: informações do sketch; definem caminho e formato.
+    :param x: borda esquerda do recorte.
+    :param largura: largura do arquivo.
+    :param altura: altura do arquivo.
     """
-    largura, altura = DIMENSOES.external
     densidade = py5.pixel_width // py5.width
-    recorte = py5.get_pixels(
-        LARGURA_PAINEL * densidade, 0, largura * densidade, altura * densidade
-    )
+    recorte = py5.get_pixels(x * densidade, 0, largura * densidade, altura * densidade)
     recorte.load_np_pixels()
     # np_pixels é ARGB; o PNG leva só RGB.
     imagem = Image.fromarray(recorte.np_pixels[:, :, 1:]).reduce(densidade)
-    imagem.save(sketch.path / f"{sketch.day}.{sketch.format}")
+    imagem.save(sketch.filepath)
+
+
+def save_sketch_image(sketch: SketchInfo):
+    """Salva a janela inteira, para sketches sem painel de teclas.
+
+    :param sketch: informações do sketch; definem caminho e formato.
+    """
+    _salva_recorte(sketch, 0, py5.width, py5.height)
+
+
+def salva_desenho(sketch: SketchInfo):
+    """Salva só o desenho, sem o painel de teclas à esquerda.
+
+    :param sketch: informações do sketch; definem caminho e formato.
+    """
+    _salva_recorte(sketch, LARGURA_PAINEL, *DIMENSOES.external)
 
 
 def tmp_path() -> Path:

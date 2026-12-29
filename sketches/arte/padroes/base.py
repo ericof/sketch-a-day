@@ -92,10 +92,10 @@ class Padrao:
         )
         with pg.begin_draw():
             pg.scale(densidade)
-            pg.stroke(self.traco)
+            pg.stroke_weight(self.traco)
             with pg.push():
                 pg.translate(*self.centro)
-                pg.rotate(py5.radians(rotacao))
+                pg.rotate(float(py5.radians(rotacao)))
                 if cores.fundo:
                     pg.background(cores.fundo)
                 pg.stroke(cores.traco)
