@@ -50,6 +50,7 @@ build = [
 ]
 dev = [
     "pre-commit",
+    "pytest",
     "ruff",
 ]
 
@@ -106,6 +107,9 @@ lint.ignore = [
     "E731",
 ]
 
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]
+
 [tool.ruff.lint.isort]
 case-sensitive = false
 no-sections = true
@@ -117,3 +121,6 @@ order-by-type = false
 
 [tool.ruff.format]
 preview = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

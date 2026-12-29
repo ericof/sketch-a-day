@@ -8,13 +8,15 @@ from git import Commit
 from git import Repo
 from pathlib import Path
 from random import choice
+from sketches import RESOURCES_DIR
 from sketches import ROOT_DIR
-from sketches.gestao.datas import format_day
-from sketches.gestao.datas import format_year_month
 from sketches.gestao.datas import sketch_info_for_day
+from sketches.gestao.datas import sketch_path_for_day
+from sketches.gestao.galeria import README
 from sketches.info import SketchInfo
 from zoneinfo import ZoneInfo
 
+import ast
 import subprocess
 
 
@@ -71,10 +73,26 @@ def _add_files_to_index(repo: Repo, files: list[Path]) -> None:
             print(f"Warning: {file} does not exist and will not be added.")
 
 
+def recursos_do_sketch(info: SketchInfo) -> list[Path]:
+    """Arquivos de ``_resources`` citados pelo nome no código do sketch.
+
+    :param info: Informações do sketch.
+    :returns: Caminhos dos recursos existentes, em ordem alfabética.
+    """
+    codigo = ast.parse((info.path / "__main__.py").read_text())
+    textos = {
+        no.value
+        for no in ast.walk(codigo)
+        if isinstance(no, ast.Constant) and isinstance(no.value, str)
+    }
+    recursos = (arquivo for arquivo in RESOURCES_DIR.iterdir() if arquivo.is_file())
+    return sorted(arquivo for arquivo in recursos if arquivo.name in textos)
+
+
 def _run_linter() -> bool:
     """Run the linter on the codebase."""
     try:
-        subprocess.run("make lint", shell=True, check=True)  # noQA: S602,S607
+        subprocess.run(["make", "lint"], cwd=ROOT_DIR.parent, check=True)  # noQA: S607
     except subprocess.CalledProcessError:
         return False  # Linter failed
     else:
@@ -86,9 +104,7 @@ def commit_changes(info: SketchInfo) -> Commit:
     repo = get_repo()
     index = repo.index
 
-    readme = Path("README.md").resolve()
-    sketch_path = info.path.resolve()
-    files = [readme, sketch_path]
+    files = [README, info.path.resolve(), *recursos_do_sketch(info)]
     _add_files_to_index(repo, files)  # Add files to staging area
     if not _run_linter():
         # Pre-commit linter probably fixed some issues, let's run it again
@@ -114,44 +130,18 @@ def commit_changes(info: SketchInfo) -> Commit:
 
 def get_repo() -> Repo:
     """Retorna o repositório Git deste codebase."""
-    return Repo.init(ROOT_DIR.parent)
-
-
-def get_last_commit_for_file(repo: Repo, filepath: Path) -> Commit | None:
-    """Retorna o último commit que modificou o arquivo informado.
-
-    :param repo: Repositório Git.
-    :param filepath: Caminho absoluto ou relativo do arquivo.
-    :returns: Último commit que modificou o arquivo, ou None.
-    """
-    # Iterate through commits in reverse chronological order
-    base_path = Path(repo.git_dir).parent
-    filepath = filepath.resolve()
-    rel_path = str(filepath.relative_to(base_path))
-    for commit in repo.iter_commits():
-        try:
-            # Check if the file exists in the tree of the current commit
-            commit.tree[rel_path]
-            return commit  # Found the last commit affecting the file
-        except KeyError:
-            # File not found in this commit's tree, continue to the
-            # previous commit
-            pass
-    return None
+    return Repo(ROOT_DIR.parent)
 
 
 def last_commit_for_day(day: str) -> Commit | None:
-    """Retorna o último commit do sketch de um dia específico.
+    """Retorna o último commit que alterou o sketch de um dia.
 
     :param day: Data em formato ISO ou relativa.
     :returns: Último commit do sketch, ou None.
     """
     repo = get_repo()
-    formatted_year_month = format_year_month(day)
-    formatted_day = format_day(day)
-    path = f"sketches/daily/{formatted_year_month}/{formatted_day}"
-    last_commit = get_last_commit_for_file(repo, Path(path))
-    return last_commit
+    path = str(sketch_path_for_day(day))
+    return next(repo.iter_commits(paths=path, max_count=1), None)
 
 
 def sketch_for_day(day: str, commit: Commit | None = None) -> Sketch:

@@ -61,7 +61,7 @@ def post_to_site(sketch: Sketch, commit_hash: str = "") -> str:
     image = file_data(
         info.filepath,
         filename=f"{info.day}",
-        content_type="image/gif" if info.format == ".gif" else "image/png",
+        content_type="image/gif" if info.format == "gif" else "image/png",
     )
     payload = {
         "id": f"{info.day}",

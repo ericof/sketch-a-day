@@ -30,7 +30,11 @@ def create(day: Annotated[str, typer.Argument(help=DAY_HELP)]):
     """Create a new sketch structure."""
     day = process_day(day)
     typer.echo(f"Creating sketch for day {day}")
-    create_new_sketch(day)
+    try:
+        create_new_sketch(day)
+    except FileExistsError as exc:
+        typer.echo(f"{exc}. Nothing was changed.", err=True)
+        raise typer.Exit(code=1) from exc
 
 
 @app.command(name="path")

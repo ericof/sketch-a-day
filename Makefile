@@ -57,6 +57,11 @@ format: ## Check and fix code base according to Plone standards
 	@uv run ruff check --select I --fix --config $(ROOT_FOLDER)/pyproject.toml
 	@uv run ruff format --config $(ROOT_FOLDER)/pyproject.toml
 
+.PHONY: test
+test: ## Run the test suite
+	@echo "$(GREEN)==> Run tests$(RESET)"
+	@uv run pytest
+
 # Helpers
 .PHONY: create
 create: ## Create a new sketch
