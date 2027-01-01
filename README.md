@@ -20,6 +20,7 @@ You can follow this project also on:
 
 | Day | Description | File | Image |
 | -- | -- | -- | -- |
+| [2027-01-01](sketches/daily/y2027_m01/d01) | Flores 01 | [sketches/daily/y2027_m01/d01/__main__.py](sketches/daily/y2027_m01/d01/__main__.py) | ![2027-01-01](sketches/daily/y2027_m01/d01/2027-01-01.png) |
 <!-- Next Item -->
 
 ### 2026
